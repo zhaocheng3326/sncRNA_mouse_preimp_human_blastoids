@@ -68,7 +68,7 @@ do
    previous=$(($i-1));
    bowtie  -5 $i -a --best --strata -v 1 -m 50  -S -q -p 2 $RGB unaligned.T5.${previous}bp.reads.fastq --al aligned.T5.${i}bp.fastq  --un unaligned.T5.${i}bp.reads.fastq  2>>bowie.log |python $SRC/filter_sam_mismatch.py |samtools view -Sb -F 4 > aligned.T5.${i}bp.bam  
    if [ -e aligned.T5.${i}bp.fastq ];then
-   	seqkit fx2tab aligned.T5.${i}bp.fastq|sed -e 's/ /_/' |cut -f 1 > aligned.T5.${i}bp.ID
+   	seqkit fx2tab aligned.T5.${i}bp.fastq|cut -f 1| cut -f 1 -d " " > aligned.T5.${i}bp.ID
    fi
    touch aligned.T5.${i}bp.ID
    rm -f unaligned.T5.${previous}bp.reads.fastq aligned.T5.${i}bp.fastq
